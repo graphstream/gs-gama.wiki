@@ -144,3 +144,37 @@ public class SaveWhenStepSinkAdapter extends SinkAdapter {
 	}
 }
 ```
+
+## How to send events to a GAMA simulation
+
+Theoretically, you just need to use the `NetStreamSender` class to send events to a GAMA simulation.
+
+**The simplest way:**
+```java
+NetStreamSender sender = new NetStreamSender("localhost", 3001);
+sender.stepBegins("foo", 0, 1);
+sender.graphAttributeAdded("foo", 1, "an_attribute", 1);
+sender.nodeAdded("foo", 2, "node1");
+sender.nodeAdded("foo", 3, "node2");
+sender.edgeAdded("foo", 4, "edge12", "node1", "node2", false);
+sender.nodeAttributeAdded("foo", 5, "node1", "my_attribute", "my_value");
+sender.edgeAttributeAdded("foo", 6, "edge12", "another_attribute", 1);
+sender.close();
+```
+
+But you also can associate a `sink` between an object `graph` and the sender.
+
+**The other way to make the same thing:**
+```java
+NetStreamSender sender = new NetStreamSender("localhost", 3001);
+SingleGraph graph = new SingleGraph("foo");
+graph.addSink(sender);
+graph..stepBegins("foo", 0, 1);
+graph.addAttribute("an_attribute", 1);
+graph.addNode("node1");
+graph.addNode("node2");
+graph.addEdge("edge12", "node1", "node2", false);
+graph.getNode("node1").addAttribute("my_attribute", "my_value");
+graph.getEdge("edge12").addAttribute("another_attribute", 1);
+sender.close();
+```
