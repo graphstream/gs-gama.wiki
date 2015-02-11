@@ -11,10 +11,8 @@ Senders connect a GAMA simulation to external receivers and send them graph even
 All senders share common `sourceId` which is automatically created when the extension is loaded. They also have a common timeline (a common `timeId` incremented at each event sent). In this way the whole Gama simulation is seen from outside as a unique source.
 
 When a sender is created, agents can use it to send GraphStream events to external receivers. Each kind of agent can send any kind of events (graph, node, edge).
-
-  ### Creating and removing senders
-
-    #### Add a new connection to send data
+    
+### Add a new connection to send data
 
 `gs_add_sender` creates a sender. One unique graph is associated to a sender. Note that an external receiver must be connected on the other side before calling this command, otherwise a "connection refused error" occurs. If a sender with this identifier already exists, an error occurs.
 
@@ -23,15 +21,14 @@ The mandatory parameters:
 * `gs_host`: a string, the name of the host to connect to
 * `gs_port`: a number, the port of the host
 
-
-    #### Close a connection
+### Close a connection
 
 `gs_close` closes a sender. If the specified sender does not exist, an error occurs.
 
 The mandatory parameter:
 * `gs_sender_id`: a string, the unique identifier of the sender
 
-    #### Clear all previous senders
+### Clear all previous senders
 
 `gs_clear_senders` disconnects and removes all the senders (if any) created with `gs_add_sender`. There is no parameter.
 
@@ -52,9 +49,9 @@ init {
 
 ## Send events
 
-  ### Graph events
+### Graph events
 
-    #### Add or modify an attribute on a graph
+#### Add or modify an attribute on a graph
 
 `gs_add_graph_attribute` adds an attribute on the graph associated to the specified sender. If the specified sender does not exist, an error occurs.
 
@@ -63,7 +60,7 @@ The mandatory parameters:
 * `gs_attribute_name`: a string, the identifier of the graph attribute
 * `gs_attribute_value`: a string or a double or an integer or a list of primitive values.
 
-    #### Remove an attribute on a graph
+#### Remove an attribute on a graph
 
 `gs_remove_graph_attribute` removes the attribute of the graph associated to the specified sender. If the specified sender does not exist, an error occurs.
 
@@ -71,7 +68,7 @@ The mandatory parameters:
 * `gs_sender_id`: a string, the unique identifier of the sender
 * `gs_attribute_name`: a string, the identifier of the graph attribute
 
-    #### Define a step
+#### Define a step
 
 `gs_step` send a step event to the graph associated to the specified sender. Graphstream defines the dynamic of a graph as a sequance of events. A step event indicates that previous events (for instance, nodes/edges deletion/addition) have been executed within the same period. If the specified sender does not exist, an error occurs.
 
@@ -79,7 +76,7 @@ The mandatory parameters:
 * `gs_sender_id`: a string, the unique identifier of the sender
 * `gs_step_number`: an integer
 
-    #### Clear a graph
+#### Clear a graph
 
 `gs_clear` clears every previous events of the graph associated to the specified sender. If the specified sender does not exist, an error occurs.
 
@@ -109,9 +106,9 @@ init {
 }
 ```
 
-  ### Node events
+### Node events
 
-    #### Add a node
+#### Add a node
 
 `gs_add_node` add a node to the graph associated to the specified sender. If the specified sender does not exist, an error occurs.
 
@@ -119,7 +116,7 @@ The mandatory parameters:
 * `gs_sender_id`: a string, the unique identifier of the sender
 * `gs_node_id`: a string, the unique identifier of the node in the graph.
 
-    #### Remove a node
+#### Remove a node
 
 `gs_remove_node` remove a node to the graph associated to the specified sender. If the specified sender does not exist, an error occurs.
 
@@ -127,7 +124,7 @@ The mandatory parameters:
 * `gs_sender_id`: a string, the unique identifier of the sender
 * `gs_node_id`: a string, the unique identifier of the node in the graph.
 
-    #### Add or modify an attribute on a node
+#### Add or modify an attribute on a node
 
 `gs_add_node_attribute` add an attribute with its value to a node which belongs to the graph associated to the specified sender. If the specified sender does not exist, an error occurs.
 
@@ -137,7 +134,7 @@ The mandatory parameters:
 * `gs_attribute_name`: a string, the identifier of the node attribute
 * `gs_attribute_value`: a string or a double or an integer or a list of primitive values.
 
-    #### Remove an attribute on a node
+#### Remove an attribute on a node
 
 `gs_remove_node_attribute` remove an attribute to a node which belongs to the graph associated to the specified sender. If the specified sender does not exist, an error occurs.
 
@@ -168,9 +165,9 @@ init {
 }
 ```
 
-  ### Edge events
+### Edge events
 
-    #### Add an edge
+#### Add an edge
 
 `gs_add_edge` add an edge to the graph associated to the specified sender. If the specified sender does not exist, an error occurs.
 
@@ -181,7 +178,7 @@ The mandatory parameters:
 * `gs_node_id_to`: a string, the identifier of the second node.
 * `gs_is_directed`: a boolean, true if the edge is directed, false otherwise.
 
-    #### Remove an edge
+#### Remove an edge
 
 `gs_remove_edge` remove an edge to the graph associated to the specified sender. If the specified sender does not exist, an error occurs.
 
@@ -189,7 +186,7 @@ The mandatory parameters:
 * `gs_sender_id`: a string, the unique identifier of the sender
 * `gs_edge_id`: a string, the unique identifier of the edge in the graph.
 
-    #### Add or modify an attribute on an edge
+#### Add or modify an attribute on an edge
 
 `gs_add_edge_attribute` add an attribute with its value to an edge which belongs to the graph associated to the specified sender. If the specified sender does not exist, an error occurs.
 
@@ -199,8 +196,7 @@ The mandatory parameters:
 * `gs_attribute_name`: a string, the identifier of the node attribute
 * `gs_attribute_value`: a string or a double or an integer or a list of primitive values.
 
-    #### Remove an attribute on an edge
-
+#### Remove an attribute on an edge
 
 `gs_remove_edge_attribute` remove an attribute to an edge which belongs to the graph associated to the specified sender. If the specified sender does not exist, an error occurs.
 
